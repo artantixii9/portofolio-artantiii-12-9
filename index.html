@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio Artanti Clarina Damayanti - Penyanyi dan Penulis Lagu">
+  <meta name="keywords" content="Artanti Clarina, penyanyi, penulis lagu, portfolio">
+  <meta name="author" content="Artanti Clarina Damayanti">
+  <title>Artanti Clarina Damayanti | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-color: #FDF6E3;
+      --surface-color: #F5ECD7;
+      --text-color: #3D2914;
+      --primary-color: #722F37;
+      --secondary-color: #8B4513;
+    }
+    
+    .dark {
+      --bg-color: #1A1410;
+      --surface-color: #2D2319;
+      --text-color: #F5ECD7;
+      --primary-color: #C9A87C;
+      --secondary-color: #D4A574;
+    }
+    
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    
+    .font-accent {
+      font-family: 'Lora', serif;
+    }
+    
+    .parallax-bg {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    
+    .scroll-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      transition: width 1.5s ease-out;
+    }
+    
+    .counter-number {
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .chatbot-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    
+    .chat-bubble {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .ornament {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0,10 Q25,0 50,10 Q75,20 100,10' fill='none' stroke='%23722F37' stroke-width='1' opacity='0.3'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      height: 20px;
+    }
+    
+    .dark .ornament {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0,10 Q25,0 50,10 Q75,20 100,10' fill='none' stroke='%23C9A87C' stroke-width='1' opacity='0.3'/%3E%3C/svg%3E");
+    }
+    
+    .sidebar-link {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .sidebar-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      transition: width 0.3s ease;
+    }
+    
+    .sidebar-link:hover::after {
+      width: 100%;
+    }
+    
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .video-modal {
+      backdrop-filter: blur(10px);
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--surface-color);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-color);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="h-full font-body" style="background-color: var(--bg-color); color: var(--text-color);">
+  <div id="app-wrapper" class="h-full w-full overflow-auto">
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-300" style="background-color: var(--surface-color); border-right: 1px solid var(--primary-color);">
+      <div class="p-6 h-full flex flex-col">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+          <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-3" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+            <svg class="w-10 h-10" fill="none" stroke="white" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+            </svg>
+          </div>
+          <h2 class="font-display text-lg font-semibold" style="color: var(--primary-color);">Artanti Clarina</h2>
+          <p class="text-sm opacity-70">Penyanyi & Penulis</p>
+        </div>
+        
+        <div class="ornament mb-6"></div>
+        
+        <!-- Navigation -->
+        <nav class="flex-1 space-y-2">
+          <a href="#beranda" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:opacity-80" style="background-color: var(--bg-color);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span class="font-accent">Beranda</span>
+          </a>
+          <a href="#tentang" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:opacity-80">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <span class="font-accent">Tentang</span>
+          </a>
+          <a href="#karya" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:opacity-80">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+            <span class="font-accent">Karya</span>
+          </a>
+          <a href="#cv" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:opacity-80">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span class="font-accent">CV</span>
+          </a>
+          <a href="#kontak" class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg hover:opacity-80">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span class="font-accent">Kontak</span>
+          </a>
+        </nav>
+        
+        <div class="ornament my-6"></div>
+        
+        <!-- Social Links -->
+        <div class="flex justify-center gap-4">
+          <a href="https://instagram.com/cvadr__" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform" style="background-color: var(--primary-color);">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="mailto:artanticlarina123@gmail.com" class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform" style="background-color: var(--secondary-color);">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Dark Mode Toggle -->
+        <button id="darkModeToggle" class="mt-6 w-full py-3 px-4 rounded-lg flex items-center justify-center gap-2 hover:opacity-80 transition-opacity" style="background-color: var(--bg-color); border: 1px solid var(--primary-color);">
+          <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <span class="font-accent text-sm" id="darkModeText">Mode Gelap</span>
+        </button>
+      </div>
+    </aside>
+    
+    <!-- Mobile Menu Button -->
+    <button id="mobileMenuBtn" class="lg:hidden fixed top-4 left-4 z-50 w-12 h-12 rounded-full flex items-center justify-center shadow-lg" style="background-color: var(--primary-color);">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+    
+    <!-- Main Content -->
+    <main class="lg:ml-64">
+      
+      <!-- Hero Section -->
+      <section id="beranda" class="min-h-screen flex items-center justify-center relative overflow-hidden" style="background: linear-gradient(135deg, var(--bg-color) 0%, var(--surface-color) 100%);">
+        <div class="absolute inset-0 opacity-10">
+          <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+              <pattern id="heroPattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="1" fill="currentColor" style="color: var(--primary-color);"/>
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#heroPattern)"/>
+          </svg>
+        </div>
+        
+        <div class="container mx-auto px-6 py-20 relative z-10">
+          <div class="flex flex-col lg:flex-row items-center gap-12">
+            <!-- Hero Text -->
+            <div class="flex-1 text-center lg:text-left scroll-reveal">
+              <p class="font-accent text-lg mb-4 tracking-widest uppercase" style="color: var(--secondary-color);">Selamat Datang</p>
+              <h1 id="heroTitle" class="font-display text-5xl lg:text-7xl font-bold mb-6 leading-tight" style="color: var(--primary-color);">
+                Aku, Karyaku<br>dalam Melodi
+              </h1>
+              <p id="heroSubtitle" class="font-body text-xl lg:text-2xl mb-8 opacity-80">Penyanyi & Penulis Lagu</p>
+              
+              <!-- Counter -->
+              <div class="flex justify-center lg:justify-start gap-8 mb-8">
+                <div class="text-center">
+                  <div class="counter-number font-display text-4xl font-bold" style="color: var(--primary-color);" data-target="1">0</div>
+                  <p class="font-accent text-sm opacity-70">Karya Lagu</p>
+                </div>
+              </div>
+              
+              <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <a href="#karya" class="px-8 py-4 rounded-full font-accent font-medium text-white hover:opacity-90 transition-opacity" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+                  Lihat Karya
+                </a>
+                <a href="#kontak" class="px-8 py-4 rounded-full font-accent font-medium border-2 hover:opacity-80 transition-opacity" style="border-color: var(--primary-color); color: var(--primary-color);">
+                  Hubungi Saya
+                </a>
+              </div>
+            </div>
+            
+            <!-- Hero Image - Aesthetic Microphone -->
+            <div class="flex-1 flex justify-center scroll-reveal">
+              <div class="relative">
+                <div class="w-72 h-72 lg:w-96 lg:h-96 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--surface-color), var(--bg-color)); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);">
+                  <!-- Microphone SVG -->
+                  <svg class="w-40 h-40 lg:w-56 lg:h-56" viewBox="0 0 100 120" fill="none">
+                    <!-- Mic body -->
+                    <ellipse cx="50" cy="35" rx="18" ry="28" style="fill: var(--primary-color);"/>
+                    <ellipse cx="50" cy="35" rx="14" ry="24" style="fill: var(--surface-color);"/>
+                    <!-- Mic grill lines -->
+                    <line x1="40" y1="20" x2="60" y2="20" stroke="var(--primary-color)" stroke-width="1.5" opacity="0.6"/>
+                    <line x1="38" y1="26" x2="62" y2="26" stroke="var(--primary-color)" stroke-width="1.5" opacity="0.6"/>
+                    <line x1="36" y1="32" x2="64" y2="32" stroke="var(--primary-color)" stroke-width="1.5" opacity="0.6"/>
+                    <line x1="36" y1="38" x2="64" y2="38" stroke="var(--primary-color)" stroke-width="1.5" opacity="0.6"/>
+                    <line x1="38" y1="44" x2="62" y2="44" stroke="var(--primary-color)" stroke-width="1.5" opacity="0.6"/>
+                    <line x1="40" y1="50" x2="60" y2="50" stroke="var(--primary-color)" stroke-width="1.5" opacity="0.6"/>
+                    <!-- Mic stand connector -->
+                    <rect x="46" y="60" width="8" height="12" rx="2" style="fill: var(--secondary-color);"/>
+                    <!-- Mic stand -->
+                    <rect x="48" y="72" width="4" height="35" style="fill: var(--primary-color);"/>
+                    <!-- Base -->
+                    <ellipse cx="50" cy="110" rx="20" ry="6" style="fill: var(--secondary-color);"/>
+                    <!-- Decorative elements -->
+                    <circle cx="50" cy="35" r="30" stroke="var(--primary-color)" stroke-width="0.5" fill="none" opacity="0.3"/>
+                    <circle cx="50" cy="35" r="35" stroke="var(--primary-color)" stroke-width="0.5" fill="none" opacity="0.2"/>
+                  </svg>
+                </div>
+                <!-- Floating decorations -->
+                <div class="absolute -top-4 -right-4 w-8 h-8 rounded-full animate-pulse" style="background-color: var(--primary-color); opacity: 0.6;"></div>
+                <div class="absolute -bottom-4 -left-4 w-6 h-6 rounded-full animate-pulse" style="background-color: var(--secondary-color); opacity: 0.6; animation-delay: 0.5s;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <svg class="w-6 h-6 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+          </svg>
+        </div>
+      </section>
+      
+      <!-- About Section -->
+      <section id="tentang" class="py-20" style="background-color: var(--surface-color);">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16 scroll-reveal">
+            <p class="font-accent tracking-widest uppercase mb-2" style="color: var(--secondary-color);">Kenali Lebih Dekat</p>
+            <h2 id="aboutTitle" class="font-display text-4xl lg:text-5xl font-bold mb-4" style="color: var(--primary-color);">Tentang Saya</h2>
+            <div class="ornament w-48 mx-auto"></div>
+          </div>
+          
+          <div class="flex flex-col lg:flex-row items-center gap-12">
+            <!-- Illustration -->
+            <div class="flex-1 flex justify-center scroll-reveal">
+              <div class="relative p-8 rounded-2xl" style="background-color: var(--bg-color);">
+                <!-- Classic Quill Pen Illustration -->
+                <svg class="w-64 h-80" viewBox="0 0 200 250" fill="none">
+                  <!-- Paper/Parchment -->
+                  <rect x="30" y="40" width="140" height="180" rx="3" style="fill: #F5ECD7; stroke: var(--secondary-color); stroke-width: 1;"/>
+                  <rect x="35" y="45" width="130" height="170" rx="2" fill="none" style="stroke: var(--secondary-color); stroke-width: 0.5;" opacity="0.3"/>
+                  
+                  <!-- Written lines on paper -->
+                  <line x1="50" y1="70" x2="150" y2="70" style="stroke: var(--text-color);" stroke-width="0.8" opacity="0.3"/>
+                  <line x1="50" y1="85" x2="140" y2="85" style="stroke: var(--text-color);" stroke-width="0.8" opacity="0.3"/>
+                  <line x1="50" y1="100" x2="145" y2="100" style="stroke: var(--text-color);" stroke-width="0.8" opacity="0.3"/>
+                  <line x1="50" y1="115" x2="130" y2="115" style="stroke: var(--text-color);" stroke-width="0.8" opacity="0.3"/>
+                  <line x1="50" y1="130" x2="148" y2="130" style="stroke: var(--text-color);" stroke-width="0.8" opacity="0.3"/>
+                  <line x1="50" y1="145" x2="135" y2="145" style="stroke: var(--text-color);" stroke-width="0.8" opacity="0.3"/>
+                  
+                  <!-- Quill Pen -->
+                  <path d="M120 160 Q180 100 175 20" style="stroke: var(--primary-color);" stroke-width="3" fill="none"/>
+                  <path d="M175 20 Q178 15 185 18 Q190 25 180 35 Q170 50 165 70" style="fill: var(--primary-color);" opacity="0.8"/>
+                  
+                  <!-- Feather details -->
+                  <path d="M175 20 Q160 40 155 80" style="stroke: var(--secondary-color);" stroke-width="1" fill="none" opacity="0.5"/>
+                  <path d="M175 20 Q165 35 162 65" style="stroke: var(--secondary-color);" stroke-width="1" fill="none" opacity="0.5"/>
+                  <path d="M175 20 Q185 50 170 90" style="stroke: var(--secondary-color);" stroke-width="1" fill="none" opacity="0.5"/>
+                  
+                  <!-- Pen tip -->
+                  <path d="M120 160 L115 175 L125 165 Z" style="fill: var(--primary-color);"/>
+                  
+                  <!-- Ink bottle -->
+                  <ellipse cx="60" cy="195" rx="18" ry="8" style="fill: var(--primary-color);"/>
+                  <rect x="45" y="175" width="30" height="20" rx="2" style="fill: var(--primary-color);"/>
+                  <rect x="50" y="170" width="20" height="8" rx="1" style="fill: var(--secondary-color);"/>
+                  
+                  <!-- Ink reflection -->
+                  <ellipse cx="55" cy="185" rx="5" ry="3" fill="white" opacity="0.2"/>
+                </svg>
+              </div>
+            </div>
+            
+            <!-- Bio Text -->
+            <div class="flex-1 scroll-reveal">
+              <div class="p-8 rounded-2xl" style="background-color: var(--bg-color);">
+                <h3 class="font-display text-2xl font-semibold mb-4" style="color: var(--primary-color);">Artanti Clarina Damayanti</h3>
+                <p class="font-body text-lg leading-relaxed mb-6 opacity-90">
+                  Saya Artanti Clarina Damayanti, seorang yang suka bernyanyi. Namun, waktu kecil saya suka melakukan fashion show dan sempat mengikuti beberapa lomba.
+                </p>
+                
+                <!-- Skill Bar -->
+                <div class="mb-6">
+                  <div class="flex justify-between mb-2">
+                    <span class="font-accent font-medium">Bernyanyi</span>
+                    <span class="font-accent" style="color: var(--primary-color);">90%</span>
+                  </div>
+                  <div class="h-3 rounded-full overflow-hidden" style="background-color: var(--surface-color);">
+                    <div class="skill-bar h-full rounded-full" style="width: 0%;" data-skill="90"></div>
+                  </div>
+                </div>
+                
+                <div class="ornament my-6"></div>
+                
+                <!-- Quick Info -->
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" style="color: var(--primary-color);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span class="font-accent text-sm">artanticlarina123@gmail.com</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" style="color: var(--primary-color);" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    <span class="font-accent text-sm">@cvadr__</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Portfolio Section -->
+      <section id="karya" class="py-20" style="background-color: var(--bg-color);">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16 scroll-reveal">
+            <p class="font-accent tracking-widest uppercase mb-2" style="color: var(--secondary-color);">Koleksi Kreasi</p>
+            <h2 class="font-display text-4xl lg:text-5xl font-bold mb-4" style="color: var(--primary-color);">Karya Saya</h2>
+            <div class="ornament w-48 mx-auto mb-8"></div>
+            
+            <!-- Filter Buttons -->
+            <div class="flex justify-center gap-4 flex-wrap">
+              <button class="filter-btn active px-6 py-2 rounded-full font-accent transition-all" data-filter="semua" style="background-color: var(--primary-color); color: white;">
+                Semua
+              </button>
+              <button class="filter-btn px-6 py-2 rounded-full font-accent transition-all border-2" data-filter="karya" style="border-color: var(--primary-color); color: var(--primary-color);">
+                Karya
+              </button>
+              <button class="filter-btn px-6 py-2 rounded-full font-accent transition-all border-2" data-filter="lagu" style="border-color: var(--primary-color); color: var(--primary-color);">
+                Lagu
+              </button>
+            </div>
+          </div>
+          
+          <!-- Portfolio Grid -->
+          <div id="portfolioGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Song Card -->
+            <div class="portfolio-item card-hover rounded-2xl overflow-hidden scroll-reveal" data-category="lagu" style="background-color: var(--surface-color);">
+              <div class="h-48 flex items-center justify-center" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+                <svg class="w-20 h-20 text-white opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                </svg>
+              </div>
+              <div class="p-6">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-accent mb-3" style="background-color: var(--primary-color); color: white;">Lagu</span>
+                <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--primary-color);">Neon Echoes</h3>
+                <p class="font-body text-sm opacity-70 mb-4">Lagu original tentang cinta dan kebersamaan</p>
+                <button onclick="openLyricModal()" class="flex items-center gap-2 font-accent text-sm hover:opacity-70 transition-opacity" style="color: var(--secondary-color);">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                  Lihat Lirik
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- CV Section -->
+      <section id="cv" class="py-20" style="background-color: var(--surface-color);">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16 scroll-reveal">
+            <p class="font-accent tracking-widest uppercase mb-2" style="color: var(--secondary-color);">Riwayat Hidup</p>
+            <h2 class="font-display text-4xl lg:text-5xl font-bold mb-4" style="color: var(--primary-color);">Curriculum Vitae</h2>
+            <div class="ornament w-48 mx-auto"></div>
+          </div>
+          
+          <div class="max-w-4xl mx-auto">
+            <div class="p-8 rounded-2xl scroll-reveal" style="background-color: var(--bg-color);">
+              
+              <!-- About Me -->
+              <div class="mb-8">
+                <h3 class="font-display text-xl font-semibold mb-4 flex items-center gap-3" style="color: var(--primary-color);">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                  Tentang Saya
+                </h3>
+                <p class="font-body leading-relaxed opacity-90">
+                  Saya Artanti Clarina Damayanti, seorang yang suka bernyanyi. Namun, waktu kecil saya suka melakukan fashion show dan sempat mengikuti beberapa lomba.
+                </p>
+              </div>
+              
+              <div class="ornament mb-8"></div>
+              
+              <!-- Education -->
+              <div class="mb-8">
+                <h3 class="font-display text-xl font-semibold mb-4 flex items-center gap-3" style="color: var(--primary-color);">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                  </svg>
+                  Pendidikan
+                </h3>
+                <div class="space-y-4">
+                  <div class="flex gap-4 items-start">
+                    <div class="w-3 h-3 rounded-full mt-2" style="background-color: var(--primary-color);"></div>
+                    <div>
+                      <p class="font-accent font-medium">2014–2020</p>
+                      <p class="font-body opacity-80">SDN Rosela Indah</p>
+                    </div>
+                  </div>
+                  <div class="flex gap-4 items-start">
+                    <div class="w-3 h-3 rounded-full mt-2" style="background-color: var(--primary-color);"></div>
+                    <div>
+                      <p class="font-accent font-medium">2020–2023</p>
+                      <p class="font-body opacity-80">SMPN 1 Subang</p>
+                    </div>
+                  </div>
+                  <div class="flex gap-4 items-start">
+                    <div class="w-3 h-3 rounded-full mt-2" style="background-color: var(--primary-color);"></div>
+                    <div>
+                      <p class="font-accent font-medium">2023–sekarang</p>
+                      <p class="font-body opacity-80">SMAN 1 Subang</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="ornament mb-8"></div>
+              
+              <!-- Experience -->
+              <div class="mb-8">
+                <h3 class="font-display text-xl font-semibold mb-4 flex items-center gap-3" style="color: var(--primary-color);">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                  Pengalaman
+                </h3>
+                <ul class="space-y-3">
+                  <li class="flex gap-3 items-start">
+                    <span style="color: var(--primary-color);">•</span>
+                    <span class="font-body opacity-90">Mengikuti ekstrakurikuler marching band di SDN Rosela Indah</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span style="color: var(--primary-color);">•</span>
+                    <span class="font-body opacity-90">Mengikuti lomba fashion show tahun 2013 – Juara 2</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span style="color: var(--primary-color);">•</span>
+                    <span class="font-body opacity-90">Mengikuti ekstrakurikuler padus di SMAN 1 Subang</span>
+                  </li>
+                </ul>
+              </div>
+              
+              <div class="ornament mb-8"></div>
+              
+              <!-- Hobbies -->
+              <div class="mb-8">
+                <h3 class="font-display text-xl font-semibold mb-4 flex items-center gap-3" style="color: var(--primary-color);">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                  Kegemaran
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                  <span class="px-4 py-2 rounded-full font-accent text-sm" style="background-color: var(--surface-color); border: 1px solid var(--primary-color);">🎤 Bernyanyi</span>
+                  <span class="px-4 py-2 rounded-full font-accent text-sm" style="background-color: var(--surface-color); border: 1px solid var(--primary-color);">💃 Dance</span>
+                  <span class="px-4 py-2 rounded-full font-accent text-sm" style="background-color: var(--surface-color); border: 1px solid var(--primary-color);">👗 Modelling</span>
+                </div>
+              </div>
+              
+              <div class="ornament mb-8"></div>
+              
+              <!-- Skills -->
+              <div class="mb-8">
+                <h3 class="font-display text-xl font-semibold mb-4 flex items-center gap-3" style="color: var(--primary-color);">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                  </svg>
+                  Kemampuan
+                </h3>
+                <div class="mb-4">
+                  <div class="flex justify-between mb-2">
+                    <span class="font-accent">Bernyanyi</span>
+                    <span class="font-accent" style="color: var(--primary-color);">90%</span>
+                  </div>
+                  <div class="h-3 rounded-full overflow-hidden" style="background-color: var(--surface-color);">
+                    <div class="skill-bar-cv h-full rounded-full" style="width: 0%; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));" data-skill="90"></div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="ornament mb-8"></div>
+              
+              <!-- Contact in CV -->
+              <div class="mb-8">
+                <h3 class="font-display text-xl font-semibold mb-4 flex items-center gap-3" style="color: var(--primary-color);">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                  Kontak
+                </h3>
+                <div class="space-y-3">
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" style="color: var(--primary-color);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    <span class="font-body">artanticlarina123@gmail.com</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" style="color: var(--primary-color);" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    <span class="font-body">@cvadr__</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Download Button -->
+              <div class="text-center pt-4">
+                <button onclick="downloadCV()" class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-accent font-medium text-white hover:opacity-90 transition-opacity" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                  </svg>
+                  Unduh CV (PDF)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Contact Section -->
+      <section id="kontak" class="py-20" style="background-color: var(--bg-color);">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16 scroll-reveal">
+            <p class="font-accent tracking-widest uppercase mb-2" style="color: var(--secondary-color);">Mari Terhubung</p>
+            <h2 class="font-display text-4xl lg:text-5xl font-bold mb-4" style="color: var(--primary-color);">Kontak Saya</h2>
+            <div class="ornament w-48 mx-auto"></div>
+          </div>
+          
+          <div class="max-w-2xl mx-auto">
+            <div class="p-8 rounded-2xl scroll-reveal" style="background-color: var(--surface-color);">
+              <form id="contactForm" class="space-y-6">
+                <div>
+                  <label for="name" class="block font-accent font-medium mb-2" style="color: var(--primary-color);">Nama</label>
+                  <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg font-body focus:outline-none focus:ring-2" style="background-color: var(--bg-color); border: 1px solid var(--primary-color); color: var(--text-color);" placeholder="Nama lengkap Anda">
+                </div>
+                <div>
+                  <label for="email" class="block font-accent font-medium mb-2" style="color: var(--primary-color);">Email</label>
+                  <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg font-body focus:outline-none focus:ring-2" style="background-color: var(--bg-color); border: 1px solid var(--primary-color); color: var(--text-color);" placeholder="email@contoh.com">
+                </div>
+                <div>
+                  <label for="message" class="block font-accent font-medium mb-2" style="color: var(--primary-color);">Pesan</label>
+                  <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg font-body focus:outline-none focus:ring-2 resize-none" style="background-color: var(--bg-color); border: 1px solid var(--primary-color); color: var(--text-color);" placeholder="Tulis pesan Anda di sini..."></textarea>
+                </div>
+                <button type="submit" id="submitBtn" class="w-full py-4 rounded-full font-accent font-medium text-white hover:opacity-90 transition-opacity flex items-center justify-center gap-2" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+                  <span id="submitText">Kirim Pesan</span>
+                  <svg id="submitSpinner" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                </button>
+              </form>
+              
+              <!-- Success/Error Messages -->
+              <div id="formMessage" class="hidden mt-4 p-4 rounded-lg text-center font-accent"></div>
+              
+              <div class="ornament my-8"></div>
+              
+              <!-- Direct Contact -->
+              <div class="text-center">
+                <p class="font-body mb-4 opacity-80">Atau hubungi langsung melalui:</p>
+                <div class="flex justify-center gap-6">
+                  <a href="mailto:artanticlarina123@gmail.com" class="flex items-center gap-2 font-accent hover:opacity-70 transition-opacity" style="color: var(--primary-color);">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    Email
+                  </a>
+                  <a href="https://instagram.com/cvadr__" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-accent hover:opacity-70 transition-opacity" style="color: var(--primary-color);">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    Instagram
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Footer -->
+      <footer class="py-8" style="background-color: var(--surface-color); border-top: 1px solid var(--primary-color);">
+        <div class="container mx-auto px-6">
+          <div class="text-center">
+            <div class="ornament w-32 mx-auto mb-4"></div>
+            <p id="footerText" class="font-accent opacity-70">© 2025 Artanti Clarina Damayanti. Semua hak dilindungi.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
+    
+    <!-- Lyric Modal -->
+    <div id="lyricModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 video-modal" style="background-color: rgba(0,0,0,0.8);">
+      <div class="max-w-2xl w-full max-h-[90%] overflow-auto rounded-2xl p-8" style="background-color: var(--bg-color);">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="font-display text-2xl font-bold" style="color: var(--primary-color);">Neon Echoes</h3>
+          <button onclick="closeLyricModal()" class="w-10 h-10 rounded-full flex items-center justify-center hover:opacity-70 transition-opacity" style="background-color: var(--surface-color);">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="font-body leading-relaxed space-y-6 text-sm lg:text-base">
+          <div>
+            <p class="font-accent font-semibold mb-2" style="color: var(--secondary-color);">(Verse 1)</p>
+            <p>Coffee's getting cold on the nightstand<br>
+            And I'm still tracing lines upon your hand<br>
+            The world outside is moving way too fast<br>
+            But in this room, I know we're gonna last<br>
+            You're the quiet in the middle of the crowd<br>
+            The only voice that's never way too loud.</p>
+          </div>
+          <div>
+            <p class="font-accent font-semibold mb-2" style="color: var(--secondary-color);">(Pre-Chorus)</p>
+            <p>And I don't need the stars to align<br>
+            I just need your heartbeat next to mine.</p>
+          </div>
+          <div>
+            <p class="font-accent font-semibold mb-2" style="color: var(--secondary-color);">(Chorus)</p>
+            <p>So let the city lights fade into gray<br>
+            I'll love you more than I did yesterday<br>
+            Through every high and every shadow we find<br>
+            You're the only soul I'm keeping in mind<br>
+            In a world that's constantly on the run<br>
+            You're my morning, you're my setting sun.</p>
+          </div>
+          <div>
+            <p class="font-accent font-semibold mb-2" style="color: var(--secondary-color);">(Verse 2)</p>
+            <p>We've got no maps, no place we have to be<br>
+            Just the rhythm of the wind and you and me<br>
+            It's in the way you look when you're asleep<br>
+            A thousand promises I'm gonna keep<br>
+            We're not perfect, but we're perfectly us<br>
+            Built on a little bit of magic and trust.</p>
+          </div>
+          <div>
+            <p class="font-accent font-semibold mb-2" style="color: var(--secondary-color);">(Bridge)</p>
+            <p>If the road gets rough and the rain starts to fall<br>
+            I'll be the one who's standing through it all<br>
+            No mountain too high, no ocean too wide<br>
+            As long as I've got you right by my side.</p>
+          </div>
+          <div>
+            <p class="font-accent font-semibold mb-2" style="color: var(--secondary-color);">(Chorus)</p>
+            <p>So let the city lights fade into gray<br>
+            I'll love you more than I did yesterday<br>
+            Through every high and every shadow we find<br>
+            You're the only soul I'm keeping in mind<br>
+            In a world that's constantly on the run<br>
+            You're my morning, you're my setting sun.</p>
+          </div>
+          <div>
+            <p class="font-accent font-semibold mb-2" style="color: var(--secondary-color);">(Outro)</p>
+            <p>Yeah, my morning and my sun...<br>
+            Just you and me, until we're done.<br>
+            <em>(Fade out)</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+      <div id="chatWindow" class="hidden mb-4 w-80 rounded-2xl shadow-2xl overflow-hidden" style="background-color: var(--bg-color); border: 1px solid var(--primary-color);">
+        <div class="p-4 flex justify-between items-center" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+          <span class="font-accent font-medium text-white">Chat dengan Artanti</span>
+          <button onclick="toggleChat()" class="text-white hover:opacity-70">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div id="chatMessages" class="h-64 overflow-y-auto p-4 space-y-3">
+          <div class="flex gap-2">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: var(--primary-color);">
+              <span class="text-white text-xs">AC</span>
+            </div>
+            <div class="p-3 rounded-lg max-w-[80%]" style="background-color: var(--surface-color);">
+              <p class="font-body text-sm">Halo! 👋 Saya Artanti. Ada yang bisa saya bantu?</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 border-t" style="border-color: var(--surface-color);">
+          <div class="flex gap-2">
+            <input type="text" id="chatInput" placeholder="Ketik pesan..." class="flex-1 px-3 py-2 rounded-lg text-sm font-body focus:outline-none" style="background-color: var(--surface-color); color: var(--text-color);" onkeypress="if(event.key==='Enter')sendChatMessage()">
+            <button onclick="sendChatMessage()" class="px-4 py-2 rounded-lg text-white hover:opacity-90" style="background-color: var(--primary-color);">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <button onclick="toggleChat()" id="chatBubble" class="chat-bubble w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_title: 'Aku, Karyaku dalam Melodi',
+      hero_subtitle: 'Penyanyi & Penulis Lagu',
+      about_title: 'Tentang Saya',
+      footer_text: '© 2025 Artanti Clarina Damayanti. Semua hak dilindungi.',
+      background_color: '#FDF6E3',
+      surface_color: '#F5ECD7',
+      text_color: '#3D2914',
+      primary_color: '#722F37',
+      secondary_color: '#8B4513',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+
+    let config = { ...defaultConfig };
+    let contactMessages = [];
+    let currentRecordCount = 0;
+
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        contactMessages = data;
+        currentRecordCount = data.length;
+      }
+    };
+
+    // Element SDK initialization
+    async function initializeApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...defaultConfig, ...newConfig };
+            applyConfig();
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.background_color || defaultConfig.background_color,
+                set: (value) => { cfg.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+              },
+              {
+                get: () => cfg.surface_color || defaultConfig.surface_color,
+                set: (value) => { cfg.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (value) => { cfg.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+              },
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (value) => { cfg.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+              },
+              {
+                get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                set: (value) => { cfg.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => cfg.font_family || defaultConfig.font_family,
+              set: (value) => { cfg.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+            },
+            fontSizeable: {
+              get: () => cfg.font_size || defaultConfig.font_size,
+              set: (value) => { cfg.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+            }
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['hero_title', cfg.hero_title || defaultConfig.hero_title],
+            ['hero_subtitle', cfg.hero_subtitle || defaultConfig.hero_subtitle],
+            ['about_title', cfg.about_title || defaultConfig.about_title],
+            ['footer_text', cfg.footer_text || defaultConfig.footer_text]
+          ])
+        });
+      }
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+
+      // Apply initial config
+      applyConfig();
+      
+      // Initialize animations
+      initScrollAnimations();
+      initCounters();
+      initSkillBars();
+      initFilterButtons();
+    }
+
+    function applyConfig() {
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      document.documentElement.style.setProperty('--bg-color', bgColor);
+      document.documentElement.style.setProperty('--surface-color', surfaceColor);
+      document.documentElement.style.setProperty('--text-color', textColor);
+      document.documentElement.style.setProperty('--primary-color', primaryColor);
+      document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+
+      // Apply font
+      const baseFontStack = 'Cormorant Garamond, serif';
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      });
+
+      // Apply font size
+      document.querySelectorAll('.font-display').forEach(el => {
+        if (el.classList.contains('text-5xl') || el.classList.contains('text-7xl')) {
+          el.style.fontSize = `${fontSize * 3}px`;
+        } else if (el.classList.contains('text-4xl')) {
+          el.style.fontSize = `${fontSize * 2.5}px`;
+        } else if (el.classList.contains('text-2xl')) {
+          el.style.fontSize = `${fontSize * 1.5}px`;
+        } else if (el.classList.contains('text-xl')) {
+          el.style.fontSize = `${fontSize * 1.25}px`;
+        }
+      });
+
+      // Update text content
+      const heroTitle = document.getElementById('heroTitle');
+      if (heroTitle) {
+        const title = config.hero_title || defaultConfig.hero_title;
+        heroTitle.innerHTML = title.replace(',', ',<br>');
+      }
+
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      if (heroSubtitle) {
+        heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      }
+
+      const aboutTitle = document.getElementById('aboutTitle');
+      if (aboutTitle) {
+        aboutTitle.textContent = config.about_title || defaultConfig.about_title;
+      }
+
+      const footerText = document.getElementById('footerText');
+      if (footerText) {
+        footerText.textContent = config.footer_text || defaultConfig.footer_text;
+      }
+    }
+
+    // Dark mode toggle
+    let isDarkMode = false;
+    document.getElementById('darkModeToggle').addEventListener('click', () => {
+      isDarkMode = !isDarkMode;
+      document.documentElement.classList.toggle('dark', isDarkMode);
+      document.getElementById('sunIcon').classList.toggle('hidden', !isDarkMode);
+      document.getElementById('moonIcon').classList.toggle('hidden', isDarkMode);
+      document.getElementById('darkModeText').textContent = isDarkMode ? 'Mode Terang' : 'Mode Gelap';
+    });
+
+    // Mobile menu toggle
+    const sidebar = document.getElementById('sidebar');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    mobileMenuBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('-translate-x-full');
+    });
+
+    // Close sidebar on link click (mobile)
+    document.querySelectorAll('#sidebar a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1024) {
+          sidebar.classList.add('-translate-x-full');
+        }
+      });
+    });
+
+    // Scroll animations
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.scroll-reveal').forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // Counter animation
+    function initCounters() {
+      const counters = document.querySelectorAll('.counter-number');
+      counters.forEach(counter => {
+        const target = parseInt(counter.dataset.target);
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+
+        const updateCounter = () => {
+          current += step;
+          if (current < target) {
+            counter.textContent = Math.floor(current);
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.textContent = target;
+          }
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            updateCounter();
+            observer.disconnect();
+          }
+        });
+        observer.observe(counter);
+      });
+    }
+
+    // Skill bars animation
+    function initSkillBars() {
+      const skillBars = document.querySelectorAll('.skill-bar, .skill-bar-cv');
+      skillBars.forEach(bar => {
+        const observer = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) {
+            bar.style.width = bar.dataset.skill + '%';
+            observer.disconnect();
+          }
+        });
+        observer.observe(bar);
+      });
+    }
+
+    // Portfolio filter
+    function initFilterButtons() {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const items = document.querySelectorAll('.portfolio-item');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+
+          filterBtns.forEach(b => {
+            b.style.backgroundColor = 'transparent';
+            b.style.color = 'var(--primary-color)';
+          });
+          btn.style.backgroundColor = 'var(--primary-color)';
+          btn.style.color = 'white';
+
+          items.forEach(item => {
+            if (filter === 'semua' || item.dataset.category === filter) {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+    }
+
+    // Lyric modal
+    function openLyricModal() {
+      document.getElementById('lyricModal').classList.remove('hidden');
+      document.getElementById('lyricModal').classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLyricModal() {
+      document.getElementById('lyricModal').classList.add('hidden');
+      document.getElementById('lyricModal').classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Chat functionality
+    function toggleChat() {
+      const chatWindow = document.getElementById('chatWindow');
+      const chatBubble = document.getElementById('chatBubble');
+      chatWindow.classList.toggle('hidden');
+      chatBubble.classList.toggle('hidden');
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      if (!message) return;
+
+      const chatMessages = document.getElementById('chatMessages');
+      
+      // User message
+      chatMessages.innerHTML += `
+        <div class="flex gap-2 justify-end">
+          <div class="p-3 rounded-lg max-w-[80%]" style="background-color: var(--primary-color); color: white;">
+            <p class="font-body text-sm">${message}</p>
+          </div>
+        </div>
+      `;
+
+      input.value = '';
+
+      // Bot response
+      setTimeout(() => {
+        const responses = [
+          'Terima kasih atas pesannya! 😊',
+          'Senang sekali mendengarnya!',
+          'Saya akan membalas segera ya!',
+          'Wah, menarik sekali! 🎵',
+          'Terima kasih sudah menghubungi saya!'
+        ];
+        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+        
+        chatMessages.innerHTML += `
+          <div class="flex gap-2">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background-color: var(--primary-color);">
+              <span class="text-white text-xs">AC</span>
+            </div>
+            <div class="p-3 rounded-lg max-w-[80%]" style="background-color: var(--surface-color);">
+              <p class="font-body text-sm">${randomResponse}</p>
+            </div>
+          </div>
+        `;
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 1000);
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Contact form submission
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const submitText = document.getElementById('submitText');
+      const submitSpinner = document.getElementById('submitSpinner');
+      const formMessage = document.getElementById('formMessage');
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) return;
+
+      // Check limit
+      if (currentRecordCount >= 999) {
+        formMessage.textContent = 'Maaf, kapasitas pesan sudah penuh. Silakan hubungi melalui email langsung.';
+        formMessage.style.backgroundColor = 'var(--surface-color)';
+        formMessage.style.color = 'var(--primary-color)';
+        formMessage.classList.remove('hidden');
+        return;
+      }
+
+      // Show loading
+      submitBtn.disabled = true;
+      submitText.textContent = 'Mengirim...';
+      submitSpinner.classList.remove('hidden');
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create({
+          name,
+          email,
+          message,
+          createdAt: new Date().toISOString()
+        });
+
+        if (result.isOk) {
+          formMessage.textContent = 'Pesan berhasil dikirim! Terima kasih telah menghubungi saya. 💌';
+          formMessage.style.backgroundColor = 'var(--
